@@ -1,0 +1,3 @@
+export type QualitySignals={pose:number;torsoVisibility:number;resolution:number;sharpness:number;lighting:number;poseMatch:number;obstruction:number};
+export function analysisConfidence(q:QualitySignals){return Math.round(q.pose*.23+q.torsoVisibility*.18+q.resolution*.12+q.sharpness*.12+q.lighting*.12+q.poseMatch*.13+q.obstruction*.10);}
+export function confidenceDecision(value:number){return value>=60?{accepted:true as const}:{accepted:false as const,message:"Unable to produce a reliable comparison.",tips:["Stand straight and face the camera.","Include shoulders and hips.","Use brighter, even lighting.","Avoid covering the garment with your arms."]};}

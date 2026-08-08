@@ -1,0 +1,2 @@
+-- MirrorProof ships without sample catalogue or verification records.
+-- Add only products and results created from your real deployment workflow.

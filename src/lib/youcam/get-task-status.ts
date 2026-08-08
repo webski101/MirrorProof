@@ -1,0 +1,8 @@
+import "server-only";
+import { youCamFetch } from "@/lib/youcam/client";
+import { taskResultSchema, taskStatusResponseSchema } from "@/lib/youcam/schemas";
+import { YOUCAM_CLOTHES_V4_PATH } from "@/lib/youcam/types";
+import { YouCamError } from "@/lib/youcam/errors";
+
+export async function getTaskStatus(taskId:string){const payload=await youCamFetch(`${YOUCAM_CLOTHES_V4_PATH}/${encodeURIComponent(taskId)}`);const parsed=taskStatusResponseSchema.safeParse(payload);if(!parsed.success)throw new YouCamError("UnexpectedStatusResponse");if("url" in parsed.data)return {state:"success" as const,url:parsed.data.url};const {task_status,results,error}=parsed.data.data;if(task_status==="success"){const completed=taskResultSchema.safeParse(results);if(!completed.success)throw new YouCamError("UnexpectedStatusResponse");return {state:"success" as const,url:completed.data.url};}if(task_status==="error")return {state:"error" as const,error};return {state:"running" as const};}
+export async function pollTask(taskId:string,{timeoutMs=90_000,initialDelayMs=800,maxDelayMs=5_000}:{timeoutMs?:number;initialDelayMs?:number;maxDelayMs?:number}={}){const started=Date.now();let delay=initialDelayMs;while(Date.now()-started<timeoutMs){const status=await getTaskStatus(taskId);console.info("youcam.transition",{taskId,state:status.state});if(status.state==="success")return status;if(status.state==="error")throw new YouCamError("ProcessingFailed","YouCam could not generate this preview. You can retry with clearer images.");await new Promise(r=>setTimeout(r,delay));delay=Math.min(maxDelayMs,Math.ceil(delay*1.7));}throw new YouCamError("TaskTimeout","The preview took too long. The session can be retried safely.",504);}

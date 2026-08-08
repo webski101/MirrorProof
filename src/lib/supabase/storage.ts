@@ -1,0 +1,3 @@
+import "server-only";
+import { getSupabaseAdmin } from "@/lib/supabase/server";
+export async function persistRemoteResult(sessionId:string,resultUrl:string){const response=await fetch(resultUrl,{cache:"no-store"});if(!response.ok)throw new Error("The temporary YouCam result could not be downloaded.");const bytes=await response.arrayBuffer();const path=`sessions/${sessionId}/youcam-preview.jpg`;const {error}=await getSupabaseAdmin().storage.from("verification-images").upload(path,bytes,{contentType:"image/jpeg",upsert:true});if(error)throw new Error("The completed preview could not be saved.");return path;}
