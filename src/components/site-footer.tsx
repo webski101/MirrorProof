@@ -1,4 +1,19 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 
-export function SiteFooter(){return <footer className="border-t border-[#d9dee5] py-10"><div className="shell grid gap-8 md:grid-cols-[1fr_auto] md:items-end"><div><Logo/><p className="mt-4 max-w-md text-sm leading-6 text-[#626a77]">Visual comparison for virtual try-on. MirrorProof does not determine sizing, comfort, fabric quality, or medical fit.</p></div><nav className="flex flex-wrap gap-5 text-sm font-medium"><Link href="/methodology">Methodology</Link><Link href="/retailer">Retailer dashboard</Link><Link href="/try-on">Start verification</Link></nav></div></footer>}
+export function SiteFooter() {
+  return <footer className="site-footer">
+    <div className="shell site-footer__grid">
+      <p className="site-footer__statement">Virtual fashion should answer to reality.</p>
+      <div className="site-footer__meta">
+        <Logo/>
+        <p className="max-w-md text-sm leading-7 text-[var(--color-muted)]">MirrorProof estimates visible image consistency. It does not determine sizing, comfort, fabric quality, construction, or medical fit.</p>
+        <nav aria-label="Footer navigation" className="site-footer__links">
+          <Link href="/methodology">Methodology</Link>
+          <Link href="/retailer">Retailer view</Link>
+          <Link href="/try-on">Start verification</Link>
+        </nav>
+      </div>
+    </div>
+  </footer>;
+}

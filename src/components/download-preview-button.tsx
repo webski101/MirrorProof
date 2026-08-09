@@ -42,6 +42,6 @@ export function DownloadPreviewButton({ source, name, className }: { source: str
       {downloading ? <LoaderCircle className="animate-spin" size={17}/> : <Download size={17}/>}
       {downloading ? "Preparing download" : "Download preview"}
     </Button>
-    {error && <p role="alert" className="mt-2 max-w-sm text-xs leading-5 text-[#7a2e1d]">{error}</p>}
+    {error && <p role="alert" className="mt-2 max-w-sm text-xs leading-5 text-[var(--color-error)]">{error}</p>}
   </div>;
 }

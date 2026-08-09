@@ -1,27 +1,75 @@
-import { ArrowRight, BadgeCheck, BarChart3, Camera, Eye, ScanLine, ShieldCheck, Shirt, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Eye, ScanLine, ShieldCheck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { LandingSteps } from "@/components/landing-steps";
 import { LiveBadge } from "@/components/live-badge";
 
-const pipeline = [
-  { title: "Your photo", copy: "A clear, consented person image.", Icon: Camera },
-  { title: "Your garment", copy: "A clean photo of the actual product.", Icon: Shirt },
-  { title: "YouCam preview", copy: "Generated through the live V4 API.", Icon: Sparkles },
-  { title: "Physical comparison", copy: "Calculated after a new wearing photo.", Icon: ScanLine },
-];
+const evidence = [
+  ["Overall reliability", "A weighted estimate calculated from the five visible-consistency metrics."],
+  ["Analysis confidence", "Input-quality and alignment checks determine whether the comparison is usable."],
+  ["Visible reasoning", "Colour, pattern, silhouette, garment length, and person preservation remain separate."],
+  ["Honest limits", "The result does not claim sizing, comfort, construction quality, or physical fit."],
+] as const;
 
-export default function Home(){return <main>
-  <section className="shell grid min-h-[calc(100dvh-68px)] items-center gap-10 py-14 lg:grid-cols-[.9fr_1.1fr] lg:py-10">
-    <div className="reveal"><LiveBadge label="Live-only workflow"/><p className="label-caps mb-5 mt-5 text-[#2447d8]">Visual truth for virtual fashion</p><h1 className="display balance max-w-2xl text-[clamp(3.3rem,6.5vw,6rem)]">Can you trust what virtual try-on showed you?</h1><p className="mt-6 max-w-xl text-lg leading-7 text-[#5f6672]">Compare a live YouCam clothing preview with a later physical-wearing photo. Every score is calculated from the images you provide.</p><div className="mt-8 flex flex-wrap gap-3"><ButtonLink href="/try-on">Start a live verification <ArrowRight size={17}/></ButtonLink><ButtonLink href="/retailer" variant="outline">View live analytics</ButtonLink></div></div>
-    <div className="surface soft-shadow p-5 md:p-7"><div className="flex items-center justify-between gap-4 border-b border-[#d9dee5] pb-5"><div><p className="text-sm font-bold">One real workflow</p><p className="mt-1 text-xs text-[#69707d]">No generated score appears without image analysis.</p></div><LiveBadge label="API connected"/></div><div className="mt-5 grid gap-3 sm:grid-cols-2">{pipeline.map(({title,copy,Icon},index)=><article key={title} className="rounded-[12px] bg-[#eef1f5] p-5"><div className="flex items-center justify-between"><span className="grid size-10 place-items-center rounded-[11px] bg-white text-[#2447d8]"><Icon size={19}/></span><span className="text-xs font-bold text-[#69707d]">{index + 1} / 4</span></div><h2 className="mt-5 font-bold">{title}</h2><p className="mt-2 text-sm leading-6 text-[#626a77]">{copy}</p></article>)}</div></div>
-  </section>
+export default function Home() {
+  return <main>
+    <section className="shell home-hero">
+      <div className="home-hero__copy reveal">
+        <LiveBadge label="Live image workflow"/>
+        <h1 className="display home-hero__title mt-7">See it. Then prove it.</h1>
+        <p className="home-hero__lede mt-7">MirrorProof compares a live YouCam preview with a later physical-wearing photo, so the generated image can be judged against what arrived.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href="/try-on">Start verification <ArrowRight size={17}/></ButtonLink>
+          <ButtonLink href="/methodology" variant="outline">Read the method</ButtonLink>
+        </div>
+      </div>
+      <figure className="contact-sheet">
+        <div className="contact-sheet__image">
+          <Image src="/images/mirrorproof-triptych.png" alt="Person photo, virtual garment preview, and physical comparison arranged side by side" fill priority sizes="(max-width: 960px) 100vw, 58vw" className="object-cover"/>
+        </div>
+        <figcaption className="contact-sheet__caption"><span>Original</span><span>Virtual preview</span><span>Reality</span></figcaption>
+      </figure>
+    </section>
 
-  <section className="border-y border-[#d9dee5] bg-white py-9"><div className="shell grid gap-6 text-sm text-[#555d69] sm:grid-cols-3"><div className="flex items-center gap-3"><ShieldCheck className="text-[#2447d8]"/><span>Personal images processed with consent</span></div><div className="flex items-center gap-3"><ScanLine className="text-[#2447d8]"/><span>Five image-derived visual metrics</span></div><div className="flex items-center gap-3"><Eye className="text-[#2447d8]"/><span>Clear limits, never a sizing claim</span></div></div></section>
+    <section className="proof-strip" aria-label="Product principles">
+      <div className="shell proof-strip__grid">
+        <div className="proof-strip__item"><ShieldCheck size={19}/><span>Images processed with explicit consent</span></div>
+        <div className="proof-strip__item"><ScanLine size={19}/><span>Five image-derived visual metrics</span></div>
+        <div className="proof-strip__item"><Eye size={19}/><span>No sizing or physical-fit claim</span></div>
+      </div>
+    </section>
 
-  <section className="shell py-24"><h2 className="display max-w-3xl text-5xl md:text-7xl">The preview is only half the story.</h2><p className="mt-6 max-w-2xl text-lg leading-8 text-[#616976]">Most try-on tools stop at the generated image. MirrorProof creates a live verification session that comes back to physical reality.</p><div className="mt-12"><LandingSteps/></div></section>
+    <section className="shell split-section">
+      <div className="split-section__copy-block">
+        <h2 className="display split-section__title">A preview is only a promise.</h2>
+        <p className="split-section__copy mt-7">Most virtual try-on tools stop when the generated image appears. MirrorProof keeps the thread open until there is a physical garment and a distinct photo to compare.</p>
+      </div>
+      <div className="split-section__proof"><LandingSteps/></div>
+    </section>
 
-  <section className="bg-[#e8ebef] py-24"><div className="shell grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center"><div><h2 className="display text-5xl md:text-7xl">One score. Visible reasoning.</h2><p className="mt-6 max-w-xl text-lg leading-8 text-[#5f6672]">The result is derived from colour, pattern, silhouette, garment length, and person preservation in the submitted images.</p><div className="mt-8 grid gap-4 sm:grid-cols-2"><div className="flex gap-3"><BadgeCheck className="mt-1 shrink-0 text-[#2447d8]"/><p><strong>For shoppers</strong><span className="mt-1 block text-sm leading-6 text-[#646c78]">See where the preview aligned and where it visibly differed.</span></p></div><div className="flex gap-3"><BarChart3 className="mt-1 shrink-0 text-[#2447d8]"/><p><strong>For retailers</strong><span className="mt-1 block text-sm leading-6 text-[#646c78]">Analytics stay empty until live comparisons exist.</span></p></div></div></div>
-    <article className="surface p-6 md:p-8"><p className="text-sm font-bold">What a completed result contains</p><div className="mt-6 divide-y divide-[#d9dee5]">{[["Overall reliability","Weighted visual consistency"],["Analysis confidence","Input-quality and alignment checks"],["Five component metrics","Colour, pattern, silhouette, length, preservation"],["Plain-language explanation","What aligned and what differed"]].map(([title,copy])=><div key={title} className="grid gap-1 py-5 sm:grid-cols-[.8fr_1.2fr]"><strong className="text-sm">{title}</strong><span className="text-sm leading-6 text-[#626a77]">{copy}</span></div>)}</div></article></div></section>
+    <section className="manifesto-band">
+      <div className="shell manifesto-band__inner">
+        <p className="dossier-label text-[var(--color-accent-soft)]">One score · visible reasoning</p>
+        <p className="manifesto-band__statement mt-8">Confidence should come from <mark>evidence</mark>, not polish.</p>
+      </div>
+    </section>
 
-  <section className="shell py-24"><div className="rounded-[14px] border border-[#d0d6de] bg-white p-8 md:p-14"><div className="max-w-3xl"><h2 className="display text-5xl md:text-7xl">Turn virtual try-on into evidence.</h2><p className="mt-6 max-w-xl text-lg leading-8 text-[#5f6672]">Create a live preview now. Return after you have the garment to see how closely it represented reality.</p><ButtonLink className="mt-8" href="/try-on">Start a live verification <ArrowRight size={17}/></ButtonLink><p className="mt-6 text-xs text-[#737b87]">Virtual try-on generation is powered by the live YouCam API.</p></div></div></section>
-</main>}
+    <section className="shell split-section split-section--reverse">
+      <div className="split-section__copy-block">
+        <h2 className="display split-section__title">One verdict. Nothing hidden.</h2>
+        <p className="split-section__copy mt-7">Every completed comparison keeps its inputs, confidence, weighted score, component metrics, and plain-language limitations together.</p>
+        <ButtonLink className="mt-8" href="/retailer" variant="outline">Open retailer view</ButtonLink>
+      </div>
+      <div className="split-section__proof evidence-list">
+        {evidence.map(([title, copy]) => <div className="evidence-list__row" key={title}><strong>{title}</strong><span>{copy}</span></div>)}
+      </div>
+    </section>
+
+    <section className="shell final-action editorial-rule">
+      <p className="dossier-label">Begin with two images</p>
+      <h2 className="display final-action__title mt-6">Turn a virtual look into a verifiable record.</h2>
+      <p className="mt-7 max-w-xl text-lg leading-8 text-[var(--color-muted)]">Create the preview now. Return after the garment arrives to compare what was shown with what became real.</p>
+      <ButtonLink className="mt-8" href="/try-on">Start verification <ArrowRight size={17}/></ButtonLink>
+    </section>
+  </main>;
+}

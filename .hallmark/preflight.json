@@ -1,0 +1,38 @@
+{
+  "scannedAt": "2026-08-09",
+  "scope": "multi-page-app",
+  "sources": {
+    "packageJsonMtimeUtc": "2026-08-08T11:03:10Z",
+    "globalCssMtimeUtc": "2026-08-08T05:51:22Z"
+  },
+  "findings": {
+    "designSystem": "No DESIGN.md, design.md, tokens.css, or prior Hallmark project memory was present.",
+    "fontStack": "Arial and Helvetica are hard-coded in src/app/globals.css:22; no next/font or font package is configured.",
+    "palette": "A blue, cool-grey, white, and black hex palette is declared in src/app/globals.css:3-14 and repeated inline across components.",
+    "motion": "The Motion library is installed at package.json:25 and used by interactive components; CSS reveal motion is also present in src/app/globals.css:45-50.",
+    "spacing": "Tailwind utilities supply most spacing; there is no named project spacing-token scale.",
+    "framework": "Next.js 16.3.0 App Router with React 19, TypeScript, Tailwind CSS v4, and client components for the live workflows.",
+    "routes": [
+      "/ — marketing and product explanation",
+      "/try-on — live person and garment upload flow",
+      "/sessions/[id] — saved YouCam preview session",
+      "/sessions/[id]/verify — physical-photo comparison flow",
+      "/sessions/[id]/result — explainable reliability result",
+      "/retailer — browser-local retailer analytics",
+      "/methodology — scoring, privacy, and limitations"
+    ]
+  },
+  "preserve": [
+    "All routes and API integrations",
+    "The live-only workflow and factual copy intent",
+    "Existing client-side session behavior",
+    "The current motion dependency where interaction needs it"
+  ],
+  "replace": [
+    "Visual structure and page rhythm",
+    "Hard-coded font stack",
+    "Inline hex palette",
+    "Generic card and button voice",
+    "Spacing and radius system"
+  ]
+}
